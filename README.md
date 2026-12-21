@@ -7,8 +7,21 @@ A tiny menu bar app to replace LinearMouse for two things:
 
 Menu: Enabled, the two features, Launch at login (turned on at first launch), Quit. The event tap only listens to the event types that are switched on; with everything off there is no tap at all.
 
-Permission: only Accessibility (needed for an active event tap). Signing with a Developer ID keeps the grant across rebuilds.
+## Install
 
 ```sh
-make install   # build, sign, copy to /Applications, launch
+brew install --cask cornz/tap/mouseflip
 ```
+
+Or download the signed and notarized zip from [Releases](https://github.com/cornz/mouseflip/releases). Universal binary, macOS 13 or newer.
+
+Permission: only Accessibility, needed for an active event tap. Allow MouseFlip under System Settings → Privacy & Security → Accessibility. On macOS 27 the prompt shows up as "System & App Protection Override". The app relaunches itself once when the permission is granted.
+
+## Build
+
+```sh
+make install                          # build, sign, copy to /Applications, launch
+make release NOTARY_PROFILE=<profile> # signed, notarized, stapled zip in build/
+```
+
+Signing with a Developer ID keeps the Accessibility grant across rebuilds.
